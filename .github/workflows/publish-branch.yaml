@@ -27,7 +27,7 @@ jobs:
           cache: "maven"
           server-id: github
 
-      - name: Get Current Timestamp
+      - name: Get Current Timestampzzzz
         id: timestamp
         run: echo "TS=$(date +'%Y%m%d-%H%M%S')" >> $GITHUB_OUTPUT
 
