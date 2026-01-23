@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: "adopt"
-          java-version: "8"
+          java-version: "40"
           cache: "maven"
           server-id: github
 
