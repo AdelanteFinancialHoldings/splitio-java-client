@@ -1,0 +1,32 @@
+---
+name: Notify Slack user of CI failure
+description: Composite action to notify a Slack user about a failed workflow
+inputs:
+  slack-webhook:
+    description: Webhook of Slack to send the message
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Get github author
+      run: python3 .github/scripts/get_author.py
+      shell: bash
+      id: github_id
+      env:
+        GITHUB_USER: ${{ github.actor }}
+        GITHUB_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.run_id }}
+
+    - name: Get slack user
+      id: slack_id
+      shell: bash
+      run: |
+        echo "value=$(grep ${{ steps.github_id.outputs.author }} -i slack-ids.txt | awk '{print $2}')" >> $GITHUB_OUTPUT
+
+    - name: Slack Notification
+      uses: rtCamp/action-slack-notify@v2
+      env:
+        SLACK_COLOR: ${{ job.status }}
+        SLACK_WEBHOOK: "${{ inputs.slack-webhook }}"
+        SLACK_MESSAGE: "<${{steps.slack_id.outputs.value}}> :warning: Your workflow failed, please check the logs or re-run the workflow yourself."

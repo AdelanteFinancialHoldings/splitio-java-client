@@ -9,7 +9,8 @@
         <version>4.18.2</version>
     </parent>
     <artifactId>redis-wrapper</artifactId>
-    <version>3.1.2</version>
+    <!-- Addi: use parent version to avoid conflicts with other customer's libs -->
+    <!-- <version>3.1.2</version> -->
     <packaging>jar</packaging>
     <name>Package for Redis Wrapper Implementation</name>
     <description>Implements Redis Pluggable Storage</description>
@@ -22,7 +23,8 @@
         <dependency>
             <groupId>io.split.client</groupId>
             <artifactId>pluggable-storage</artifactId>
-            <version>2.1.0</version>
+            <!-- Addi: use parent version to avoid conflicts with other customer's libs -->
+            <version>${project.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
