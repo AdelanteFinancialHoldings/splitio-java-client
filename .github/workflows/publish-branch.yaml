@@ -1,0 +1,52 @@
+name: Publish from Release Branch
+
+on:
+  push:
+    branches:
+      - "addi-release"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write # Required to upload JARs
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: "adopt"
+          java-version: "19"
+          cache: "maven"
+          server-id: github
+
+      - name: Get Current Timestamp
+        id: timestamp
+        run: echo "TS=$(date +'%Y%m%d-%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Get Base Version
+        id: base_version
+        run: |
+          VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          echo "BASE_VERSION=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Set Dynamic Version
+        run: |
+          NEW_VERSION="${{ steps.base_version.outputs.BASE_VERSION }}-${{ steps.timestamp.outputs.TS }}"
+          echo "Publishing version: $NEW_VERSION"
+          mvn versions:set -DnewVersion=$NEW_VERSION -DgenerateBackupPoms=false
+
+      - name: Set Maven Version
+        run: mvn versions:set -DnewVersion=${{ env.RELEASE_VERSION }}
+
+      - name: Publish to GitHub Packages
+        run: mvn deploy -DskipTests -P github-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
