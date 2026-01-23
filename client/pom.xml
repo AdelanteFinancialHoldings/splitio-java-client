@@ -63,7 +63,6 @@
                             <promoteTransitiveDependencies>true</promoteTransitiveDependencies>
                             <artifactSet>
                                 <includes>
-                                    <!-- Trigger -->
                                     <include>io.split.engine:*</include>
                                     <include>io.split.client:*</include>
                                     <include>io.split.schemas:*</include>
