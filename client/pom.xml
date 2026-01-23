@@ -163,7 +163,8 @@
         <dependency>
             <groupId>io.split.client</groupId>
             <artifactId>pluggable-storage</artifactId>
-            <version>2.1.0</version>
+            <!-- Addi: use parent version to avoid conflicts with other customer's libs -->
+            <version>${project.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>

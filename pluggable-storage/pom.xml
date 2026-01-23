@@ -9,7 +9,8 @@
         <version>4.18.2</version>
     </parent>
 
-    <version>2.1.0</version>
+    <!-- Addi: use parent version to avoid conflicts with other customer's libs -->
+    <!-- <version>2.1.0</version> -->
     <artifactId>pluggable-storage</artifactId>
     <packaging>jar</packaging>
     <name>Package for Pluggable Storage</name>
