@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: "adopt"
-          java-version: "40"
+          java-version: "8"
           cache: "maven"
           server-id: github
 
@@ -51,8 +51,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Notify Slack user
-        if: failure()
-        uses: ./.github/actions/notify-ci-failure-slack
-        with:
-          slack-webhook: "${{ secrets.SLACK_WEBHOOK }}"
+#      - name: Notify Slack user
+#        if: failure()
+#        uses: ./.github/actions/notify-ci-failure-slack
+#        with:
+#          slack-webhook: "${{ secrets.SLACK_WEBHOOK }}"
