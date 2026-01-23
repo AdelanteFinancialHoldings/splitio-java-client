@@ -3,7 +3,7 @@ name: Publish from Release Branch
 on:
   push:
     branches:
-      - 'addi-release'
+      - "addi-release"
 
 jobs:
   publish:
@@ -22,9 +22,9 @@ jobs:
       - name: Setup JDK
         uses: actions/setup-java@v5
         with:
-          distribution: 'adopt'
-          java-version: '19'
-          cache: 'maven'
+          distribution: "adopt"
+          java-version: "19"
+          cache: "maven"
           server-id: github
 
       - name: Get Current Timestamp
